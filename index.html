@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Analítico - Ciencias de la Computación II</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="modulos.css?v=7">
+</head>
+<body>
+    <div class="app-container">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>Temas de Ciencias de la Computación II</h2>
+            </div>
+            <nav class="sidebar-nav">
+                <div class="nav-module">
+                    <button class="accordion">Módulo 1: Algoritmos de Búsqueda</button>
+                    <div class="panel">
+                        <div class="subgroup">
+                            <h4>Subgrupo A: Búsquedas internas y externas</h4>
+                            <ul>
+                                <li><a href="#" onclick="loadAlgorithm('secuencial')">Búsqueda Secuencial</a></li>
+                                <li><a href="#" onclick="loadAlgorithm('binaria')">Búsqueda Binaria</a></li>
+                            </ul>
+                        </div>
+                        <div class="subgroup">
+                            <h4>Subgrupo B: Funciones hash y colisiones</h4>
+                            <ul>
+                                <li><a href="#" onclick="loadAlgorithm('hash-modulo')">Función Hash: Módulo y Colisiones</a></li>
+                                <li><a href="#" onclick="loadAlgorithm('hash-cuadrado')">Función Hash: Centro del Cuadrado</a></li>
+                                <li><a href="#" onclick="loadAlgorithm('hash-plegamiento')">Función Hash: Plegamiento</a></li>
+                                <li><a href="#" onclick="loadAlgorithm('hash-truncamiento')">Función Hash: Truncamiento</a></li>
+                            </ul>
+                        </div>
+                        <div class="subgroup">
+                            <h4>Subgrupo C: Búsqueda en Árboles</h4>
+                            <ul>
+                                <li><a href="#" onclick="loadAlgorithm('arbol-digital')">Árboles Digitales</a></li>
+                                <li><a href="#" onclick="loadAlgorithm('trie-residuos')">Tries (Por Residuos)</a></li>
+                                <li><a href="#" onclick="loadAlgorithm('trie-multiples')">Tries Múltiples</a></li>
+                                <li><a href="#" onclick="loadAlgorithm('huffman')">Árbol de Huffman</a></li>
+                            </ul>
+                        </div>
+                        <div class="subgroup">
+                            <h4>Subgrupo D: Búsquedas externas (por bloques)</h4>
+                            <ul>
+                                <li><a href="#" onclick="loadAlgorithm('ext-secuencial-bloques')">Búsqueda Secuencial por Bloques</a></li>
+                                <li><a href="#" onclick="loadAlgorithm('ext-binaria-bloques')">Búsqueda Binaria por Bloques</a></li>
+                                <li><a href="#" onclick="loadAlgorithm('ext-hash-bloques')">Transformación de Claves en Bloques</a></li>
+                                <li><a href="#" onclick="loadAlgorithm('ext-cubetas')">Cubetas Dinámicas (Expansión / Reducción)</a></li>
+                                <li><a href="#" onclick="loadAlgorithm('ext-io')">Cálculo de Accesos a Disco</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="nav-module">
+                    <button class="accordion">Módulo 2: Grafos</button>
+                    <div class="panel">
+                        <div class="subgroup">
+                            <h4>Subgrupo A: Operaciones y productos</h4>
+                            <ul>
+                                <li><a href="#" onclick="loadAlgorithm('g-operaciones')">Operaciones entre Grafos</a></li>
+                                <li><a href="#" onclick="loadAlgorithm('g-productos')">Productos de Grafos</a></li>
+                            </ul>
+                        </div>
+                        <div class="subgroup">
+                            <h4>Subgrupo B: Distancias y árboles de expansión</h4>
+                            <ul>
+                                <li><a href="#" onclick="loadAlgorithm('g-centro')">Centro, Radio, Diámetro y Mediana</a></li>
+                                <li><a href="#" onclick="loadAlgorithm('g-expansion')">Árboles de Expansión (Prim · Kruskal)</a></li>
+                            </ul>
+                        </div>
+                        <div class="subgroup">
+                            <h4>Subgrupo C: Caminos mínimos</h4>
+                            <ul>
+                                <li><a href="#" onclick="loadAlgorithm('g-ordinal')">Función Ordinal</a></li>
+                                <li><a href="#" onclick="loadAlgorithm('g-bellman')">Algoritmo de Bellman</a></li>
+                                <li><a href="#" onclick="loadAlgorithm('g-dijkstra')">Dijkstra [d, n]</a></li>
+                            </ul>
+                        </div>
+                        <div class="subgroup">
+                            <h4>Subgrupo D: Circuitos, cortes y matrices</h4>
+                            <ul>
+                                <li><a href="#" onclick="loadAlgorithm('g-cortes')">Circuitos y Conjuntos de Corte</a></li>
+                                <li><a href="#" onclick="loadAlgorithm('g-matrices')">Matrices y Estructura de Adyacencia</a></li>
+                            </ul>
+                        </div>
+                        <div class="subgroup">
+                            <h4>Subgrupo E: Coloreado, independencia y pareamientos</h4>
+                            <ul>
+                                <li><a href="#" onclick="loadAlgorithm('g-coloreado')">Coloreado y Polinomio Cromático</a></li>
+                                <li><a href="#" onclick="loadAlgorithm('g-indep')">Independientes y Dominantes</a></li>
+                                <li><a href="#" onclick="loadAlgorithm('g-buscador-conjuntos')">Buscador de Conjuntos (Selectores)</a></li>
+                                <li><a href="#" onclick="loadAlgorithm('g-matching')">Pareamientos (Matching)</a></li>
+                                <li><a href="#" onclick="loadAlgorithm('g-envolventes')">Envolventes (Gallai)</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <section id="welcome-view" class="view active">
+                <div class="welcome-card-large">
+                    <h1>Bienvenido al Entorno de Simulación</h1>
+                </div>
+            </section>
+
+            <section id="algorithm-view" class="view">
+                <header class="view-header">
+                    <button class="btn-back" onclick="showView('welcome-view')">
+                        <span class="btn-back-icon">&#8592;</span> Volver al Inicio
+                    </button>
+                    <h2 id="current-algorithm-title">Nombre del Algoritmo</h2>
+                </header>
+                
+                <div class="workspace">
+                    <div class="simulation-area">
+                        <div class="simulation-header">
+                            <h3>Simulación y Entrada de Datos</h3>
+                            <span id="algo-badge" class="algo-badge">Búsqueda Binaria</span>
+                        </div>
+                        
+                        <div class="sim-controls">
+                            <!-- ZONA 1: CONFIGURACIÓN -->
+                            <div class="input-wrapper" id="collision-strategy-container" style="display: none;">
+                                <label for="collision-strategy" class="input-label">Colisión:</label>
+                                <select id="collision-strategy" class="input-select">
+                                    <option value="detener">Detener (Sin manejo)</option>
+                                    <option value="lineal">Sondeo Lineal</option>
+                                    <option value="cuadratica">Sondeo Cuadrático</option>
+                                    <option value="doble">Doble Función Hash</option>
+                                    <option value="anidados">Arreglos Anidados</option>
+                                    <option value="encadenamiento">Listas Enlazadas</option>
+                                </select>
+                            </div>
+
+                            <div class="input-wrapper" id="array-size-container">
+                                <label for="array-size-input" id="size-label" class="input-label">Tamaño Estructura:</label>
+                                <input type="number" id="array-size-input" class="input-data" style="width: 80px;" placeholder="Ej: 5" min="1">
+                            </div>
+
+                            <div class="input-wrapper" id="key-size-container">
+                                <label for="key-size-input" class="input-label">Dígitos Clave:</label>
+                                <input type="number" id="key-size-input" class="input-data" style="width: 70px;" placeholder="Ej: 3" value="2" min="1">
+                                <button class="btn-secondary" onclick="createEmptyArray()" title="Crear estructura vacía">Crear</button>
+                            </div>
+
+                            <div class="input-wrapper" id="array-insert-container">
+                                <label for="array-insert-input" class="input-label">Insertar:</label>
+                                <input type="text" id="array-insert-input" class="input-data" style="width: 90px;" placeholder="Dato">
+                                <button class="btn-secondary" onclick="insertSingleData()" title="Agregar dato al arreglo">Agregar</button>
+                            </div>
+                            
+                            <button id="btn-random" class="btn-secondary btn-icon-only" onclick="generateRandomArray()" title="Generar arreglo aleatorio largo">
+                                <span>&#127922; Nuevo</span>
+                            </button>
+
+                            <div style="width: 100%; height: 1.5px; background-color: var(--border-color); margin: 4px 0; border-radius: 2px;"></div>
+                            
+                            <!-- ZONA 2: EJECUCIÓN -->
+                            <div class="input-wrapper" id="operation-container">
+                                <label for="operation-action" class="input-label">Operación:</label>
+                                <select id="operation-action" class="input-select">
+                                    <option value="search">Buscar Dato</option>
+                                    <option value="delete">Eliminar Dato</option>
+                                </select>
+                            </div>
+
+                            <div class="input-wrapper">
+                                <label for="target-value" id="input-data-label" class="input-label">Dato:</label>
+                                <input type="text" id="target-value" class="input-data" placeholder="Ej: 16">
+                            </div>
+                            
+                            <button id="btn-step" class="btn-primary" onclick="stepSimulation()">
+                                <span class="btn-icon">&#9654;</span> <span id="btn-step-text">Siguiente Paso</span>
+                            </button>
+                            <button id="btn-auto" class="btn-secondary" onclick="toggleAutoSimulation()">
+                                <span id="auto-icon">&#9658;&#9658;</span> <span id="auto-text">Automático</span>
+                            </button>
+                            <button class="btn-secondary" onclick="resetSimulation()">
+                                <span class="btn-icon">&#8634;</span> Reiniciar Punteros
+                            </button>
+                        </div>
+
+                        <div class="sim-status-banner" id="sim-status-banner">
+                            Ingrese un valor a buscar y presione <strong>Siguiente Paso</strong>.
+                        </div>
+
+                        <div id="formula-box" class="formula-box" style="display: none;">
+                            <span class="formula-title">Fórmula Hash:</span>
+                            <span id="formula-expression" class="formula-expression">h(k) = k mod N</span>
+                        </div>
+
+                        <div class="array-visualizer-wrapper" id="array-wrapper">
+                            <div class="array-container" id="array-visualizer"></div>
+                        </div>
+
+                        <div class="tree-visualizer-wrapper" id="tree-wrapper" style="display: none;">
+                            <div class="tree-container" id="tree-visualizer"></div>
+                        </div>
+
+                        <div class="log-panel">
+                            <div class="log-header">
+                                <h4>Registro de Ejecución</h4>
+                                <button class="btn-clear-logs" onclick="clearLogs()" title="Limpiar registro">Limpiar</button>
+                            </div>
+                            <ul id="execution-logs"></ul>
+                        </div>
+                    </div>
+
+                    <aside class="complexity-panel">
+                        <h3>Análisis de Complejidad</h3>
+                        <div class="metrics">
+                            <div class="metric-card">
+                                <span>Tiempo (Peor Caso)</span>
+                                <strong id="time-complexity">O(n)</strong>
+                            </div>
+                            <div class="metric-card">
+                                <span>Espacio</span>
+                                <strong id="space-complexity">O(1)</strong>
+                            </div>
+                        </div>
+                        <div class="analysis-details">
+                            <p id="algorithm-description">Detalles del algoritmo.</p>
+                        </div>
+                    </aside>
+                </div>
+            </section>
+
+            <!-- Vista de Búsquedas Externas y Grafos (montada por nucleo.js) -->
+            <section id="ext-view" class="view">
+                <header class="view-header">
+                    <button class="btn-back" onclick="cerrarModuloExtendido(); showView('welcome-view')">
+                        <span class="btn-back-icon">&#8592;</span> Volver al Inicio
+                    </button>
+                    <div class="view-title-row">
+                        <h2 id="ext-title">Algoritmo</h2>
+                        <span id="ext-module-chip" class="module-chip"></span>
+                    </div>
+                </header>
+
+                <div class="workspace">
+                    <div class="simulation-area">
+                        <div class="simulation-header">
+                            <h3>Simulación y Entrada de Datos</h3>
+                            <span id="ext-badge" class="algo-badge">—</span>
+                        </div>
+                        <div class="sim-controls" id="ext-controls"></div>
+                        <div class="sim-player" id="ext-player">
+                            <button id="ext-btn-step" class="btn-primary" title="Ejecuta el siguiente paso"><span class="btn-icon">&#9654;</span> Siguiente Paso</button>
+                            <button id="ext-btn-auto" class="btn-secondary"><span id="ext-auto-icon">&#9658;&#9658;</span> <span id="ext-auto-text">Automático</span></button>
+                            <button id="ext-btn-reset" class="btn-secondary"><span class="btn-icon">&#8634;</span> Reiniciar</button>
+                            <label class="speed-label">Velocidad
+                                <input type="range" id="ext-speed" min="100" max="2000" step="100" value="800">
+                            </label>
+                            <span class="step-counter" id="ext-step-counter">Paso 0 / 0</span>
+                        </div>
+                        <div class="sim-status-banner" id="ext-status">Seleccione un tema.</div>
+                        <div id="ext-formula-box" class="formula-box" style="display: none;">
+                            <span class="formula-title">Fórmula:</span>
+                            <span id="ext-formula" class="formula-expression"></span>
+                        </div>
+                        <div class="stage" id="ext-stage"></div>
+                        <div class="log-panel">
+                            <div class="log-header">
+                                <h4>Registro de Ejecución</h4>
+                                <button class="btn-clear-logs" id="ext-btn-clear-logs" title="Limpiar registro">Limpiar</button>
+                            </div>
+                            <ul id="ext-logs"></ul>
+                        </div>
+                    </div>
+
+                    <aside class="complexity-panel">
+                        <h3>Análisis de Complejidad</h3>
+                        <div class="metrics">
+                            <div class="metric-card"><span>Tiempo (Peor Caso)</span><strong id="ext-time">—</strong></div>
+                            <div class="metric-card"><span>Espacio</span><strong id="ext-space">—</strong></div>
+                        </div>
+                        <div class="analysis-details">
+                            <p id="ext-desc"></p>
+                            <ul id="ext-notes" class="theory-notes"></ul>
+                        </div>
+                        <div id="ext-side" class="side-extra"></div>
+                    </aside>
+                </div>
+            </section>
+        </main>
+    </div>
+    
+    <script src="app.js?v=22"></script>
+    <script src="busquedas.js?v=18"></script>
+    <script src="hash.js?v=18"></script>
+    <script src="arboles.js?v=20"></script>
+    <!-- Búsquedas externas y Grafos (vista #ext-view) -->
+    <script src="nucleo.js?v=2"></script>
+    <script src="busquedas_externas.js?v=6"></script>
+    <script src="grafos_motor.js?v=3"></script>
+    <script src="grafos_caminos.js?v=2"></script>
+    <script src="grafos_avanzados.js?v=2"></script>
+    <script src="grafos_conjuntos.js?v=1"></script>
+    <script src="grafos_ordinal_bellman.js?v=1"></script>
+</body>
+</html>
